@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chi tiết Sản Phẩm</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f4f4f4;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            background: #fff;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            background: #333;
+            color: #fff;
+            padding: 12px 20px;
+        }
+
+        nav a {
+            color: #fff;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+
+        .product-details {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            border: 1px solid #ddd;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .price {
+            color: #e91e63;
+            font-weight: bold;
+            font-size: 20px;
+            margin: 10px 0;
+        }
+
+        .btn {
+            background: #0080ff;
+            border: none;
+            color: #fff;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .alert {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 15px;
+            border-radius: 6px;
+        }
+
+        .alert-success {
+            background: #e0ffef;
+            color: #155724;
+            border: 1px solid #a3e6c4;
+        }
+
+        .reviews {
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 600px) {
+            .product-details {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <nav>
+            <a id="logo" href="#">Nhà Sách ABC</a>
+            <a href="#">Sách Mới</a>
+            <a href="#">Sách Bán Chạy</a>
+            <a href="#">Sách Khuyến Mãi</a>
+        </nav>
+
+        <div class="product-details">
+            <div class="product-image">
+                <img src="https://placehold.co/300x450/eeeeee/111?text=Bìa+sách" alt="Bìa sách" />
+            </div>
+            <div class="product-info">
+                <h1 id="product-title">Kiểm thử Phần Mềm Nâng Cao</h1>
+                <div class="price" id="product-price">150.000 ₫</div>
+                <p>Cuốn sách tổng quan về các kỹ thuật kiểm thử hiện đại.</p>
+                <button id="addToCartBtn" class="btn" onclick="addToCart()">Thêm vào giỏ hàng</button>
+                <div id="cart-alert" class="alert alert-success"></div>
+            </div>
+        </div>
+
+        <div class="reviews">
+            <h2>Đánh giá sản phẩm</h2>
+            <div id="review-alert" class="alert alert-success"></div>
+
+            <form id="review-form" class="reviews" onsubmit="submitReview(event)">
+                <div class="form-group">
+                    <label for="reviewer-name">Tên của bạn</label>
+                    <input type="text" id="reviewer-name" name="reviewer-name" required />
+                </div>
+                <div class="form-group">
+                    <label for="reviewer-email">Email</label>
+                    <input type="email" id="reviewer-email" name="reviewer-email" required />
+                </div>
+                <div class="form-group">
+                    <label for="rating">Đánh giá</label>
+                    <select id="rating" name="rating" required>
+                        <option value="">-- Chọn --</option>
+                        <option value="5">5 Sao (Tuyệt vời)</option>
+                        <option value="4">4 Sao</option>
+                        <option value="3">3 Sao</option>
+                        <option value="2">2 Sao</option>
+                        <option value="1">1 Sao (Tệ)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Gửi đánh giá</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function addToCart() {
+            const box = document.getElementById('cart-alert');
+            box.textContent = 'Đã thêm vào giỏ hàng thành công!';
+            box.style.display = 'block';
+        }
+
+        function submitReview(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('reviewer-name');
+            const alertBox = document.getElementById('review-alert');
+
+            // ❗ Cố ý KHÔNG escape để phục vụ bài kiểm tra XSS (theo handout)
+            alertBox.innerHTML = "<strong>" + nameInput.value + "</strong> đã đánh giá!";
+            alertBox.style.display = 'block';
+        }
+    </script>
+</body>
+
+</html>
